@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f3ecdd;
+  --bg-warm: #f7f1e4;
+  --surface: #faf5ea;
+  --edge: #d4c7aa;
+  --text: #2b2420;
+  --text-soft: #5b5044;
+  --text-faint: #8a7d6c;
+  --accent: #c0392b;
+  --accent-soft: #d96a5b;
+  --marker: rgba(232, 193, 75, 0.42);
+  --margin-rule: #e2d6bd;
+  --panel: #fffdf7;
+}
+
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #ece0c6;
+  --bg-warm: #f0e3c8;
+  --surface: #f3e8cf;
+  --edge: #d8c7a3;
+  --text: #3a2c1c;
+  --text-soft: #6a5639;
+  --text-faint: #9b8463;
+  --accent: #b23a2b;
+  --accent-soft: #cc6a59;
+  --marker: rgba(199, 150, 60, 0.4);
+  --margin-rule: #ddca9f;
+  --panel: #f8efd9;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #181613;
+  --bg-warm: #1d1a16;
+  --surface: #221f1a;
+  --edge: #3a352d;
+  --text: #e7ddc9;
+  --text-soft: #b6ab95;
+  --text-faint: #8a7f6b;
+  --accent: #e07a5f;
+  --accent-soft: #c75f48;
+  --marker: rgba(214, 173, 75, 0.28);
+  --margin-rule: #2f2a22;
+  --panel: #26221c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Soft paper grain on the canvas, very subtle. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(rgba(120, 100, 70, 0.05) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+:root[data-theme="night"] body::before {
+  opacity: 0.4;
+  background-image: radial-gradient(rgba(255, 240, 200, 0.025) 0.5px, transparent 0.5px);
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--text);
+}
+
+/* Reading prose */
+.prose-read {
+  color: var(--text);
+}
+.prose-read p {
+  margin: 0 0 1.05em 0;
+  hanging-punctuation: first;
+}
+.prose-read p:first-of-type {
+  margin-top: 0;
+}
+.prose-read h1,
+.prose-read h2,
+.prose-read h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 1.6em 0 0.6em;
+  color: var(--text);
+}
+.prose-read h1 {
+  font-size: 1.5em;
+}
+.prose-read h2 {
+  font-size: 1.28em;
+}
+.prose-read h3 {
+  font-size: 1.12em;
+}
+.prose-read blockquote {
+  margin: 1.2em 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--accent);
+  color: var(--text-soft);
+  font-style: italic;
+}
+.prose-read em,
+.prose-read i {
+  font-style: italic;
+}
+.prose-read strong,
+.prose-read b {
+  font-weight: 600;
+}
+.prose-read a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-read ul,
+.prose-read ol {
+  margin: 0 0 1em 1.4em;
+}
+.prose-read li {
+  margin: 0.3em 0;
+}
+.prose-read hr {
+  border: none;
+  border-top: 1px solid var(--edge);
+  margin: 1.8em auto;
+  width: 40%;
+}
+.prose-read [data-img] {
+  color: var(--text-faint);
+  font-style: italic;
+  text-align: center;
+}
+
+/* mark / highlight rendering */
+mark.lm-hl {
+  background: var(--marker);
+  color: inherit;
+  padding: 0.02em 0.06em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+}
+mark.lm-hl.rouge {
+  background: transparent;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Inputs */
+.field {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--text);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field::placeholder {
+  color: var(--text-faint);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border-radius: 8px;
+  border: 3px solid var(--bg);
+}
+
+.fr-quotes::before {
+  content: "« ";
+}
+.fr-quotes::after {
+  content: " »";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
